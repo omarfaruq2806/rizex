@@ -4,7 +4,7 @@ import { BreadcrumbJsonLd, ServiceJsonLd } from '@/components/seo/JsonLd';
 import { ServiceDetailClient } from '@/components/services/ServiceDetailClient';
 import { WEB_DEVELOPMENT_PACKAGES } from '@/data/services-packages';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rizex.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rizexdigital.com';
 
 interface PageProps {
   params: Promise<{ slug: string }>;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { FAQ_DATA, AGENCY_CONTACT } from '@/data/homepage';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rizex.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rizexdigital.com';
 
 /**
  * Organization JSON-LD Schema

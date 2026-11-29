@@ -241,11 +241,16 @@ export default function OrderRoomPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
             <span className="px-3 py-1 bg-white/[0.05] border border-white/10 rounded-xl font-bold text-[#FFA500]">
-              📞 +880 1700-000000
+              📞 +880 1797-317530
             </span>
-            <span className="px-3 py-1 bg-white/[0.05] border border-white/10 rounded-xl font-bold text-neutral-300">
-              ✉ support@rizex.agency
-            </span>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=support@rizexdigital.com&su=Order%20Support%20Inquiry%20%E2%80%94%20RizeX"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1 bg-white/[0.05] border border-white/10 rounded-xl font-bold text-neutral-300 hover:text-[#FFA500] hover:border-[#FFA500]/40 transition-colors"
+            >
+              ✉ support@rizexdigital.com
+            </a>
           </div>
         </div>
 

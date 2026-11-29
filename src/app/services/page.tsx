@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { ServicesCatalogClient } from '@/components/services/ServicesCatalogClient';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rizex.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rizexdigital.com';
 
 export const metadata: Metadata = {
   title: 'Digital Services & Milestone Packages',

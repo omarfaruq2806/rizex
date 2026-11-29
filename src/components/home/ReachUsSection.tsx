@@ -147,6 +147,14 @@ export function ReachUsSection() {
                   href={method.href}
                   target={method.isExternal ? '_blank' : undefined}
                   rel={method.isExternal ? 'noopener noreferrer' : undefined}
+                  onClick={() => {
+                    if (method.id === 'email') {
+                      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                        navigator.clipboard.writeText(method.value);
+                        toast.success(`Opening Gmail! Copied ${method.value} to clipboard.`);
+                      }
+                    }
+                  }}
                   className="group block p-3.5 rounded-2xl glass-level-2 border border-white/10 hover:border-[#FFA500]/50 transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <div className="flex items-center gap-3">

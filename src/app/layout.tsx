@@ -26,7 +26,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rizex.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rizexdigital.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

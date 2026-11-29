@@ -176,6 +176,8 @@ export function Footer() {
               <li>
                 <a
                   href={AGENCY_CONTACT.emailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#FFA500] transition-colors flex items-center gap-1.5"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#FFA500]" />

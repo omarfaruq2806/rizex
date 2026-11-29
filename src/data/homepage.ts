@@ -57,8 +57,8 @@ export interface NavLink {
 // CENTRALIZED AGENCY CONTACT DATA
 // -------------------------------------------------------------
 export const AGENCY_CONTACT = {
-  email: 'social.rizex@gmail.com',
-  emailHref: 'mailto:social.rizex@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20RizeX',
+  email: 'support@rizexdigital.com',
+  emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=support@rizexdigital.com&su=Project%20Inquiry%20%E2%80%94%20RizeX',
   whatsappNumber: '+880 1797-317530',
   whatsappHref: 'https://wa.me/8801797317530?text=Hello%20RizeX%20Team!%20I%20would%20like%20to%20discuss%20a%20project.',
   linkedinName: 'RizeX Digital Agency',
@@ -73,8 +73,9 @@ export const CONTACT_METHODS: ContactMethod[] = [
     name: 'Direct Email',
     value: AGENCY_CONTACT.email,
     href: AGENCY_CONTACT.emailHref,
-    description: 'Send us your brief or RFP directly. We respond within 24 hours.',
+    description: 'Send us your brief or RFP directly. Opens Gmail compose.',
     iconName: 'Mail',
+    isExternal: true,
   },
   {
     id: 'whatsapp',

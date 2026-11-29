@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { toast } from 'sonner';
 import * as fpixel from '@/lib/fpixel';
 import {
   MessageCircle,
@@ -22,11 +23,11 @@ export function FloatingContactWidget() {
 
   // Configuration from env or standard agency defaults
   const whatsappNumber =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+8801854075744';
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+8801797317530';
   const contactPhone =
-    process.env.NEXT_PUBLIC_CONTACT_PHONE || '+8801854075744';
+    process.env.NEXT_PUBLIC_CONTACT_PHONE || '+8801797317530';
   const contactEmail =
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'social.rizex@gmail.com';
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'support@rizexdigital.com';
   const facebookUrl =
     process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://facebook.com';
 
@@ -36,7 +37,9 @@ export function FloatingContactWidget() {
 
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${defaultWhatsappMessage}`;
   const phoneUrl = `tel:${contactPhone.replace(/\s+/g, '')}`;
-  const emailUrl = `mailto:${contactEmail}?subject=${encodeURIComponent('Project Inquiry — RizeX Digital Agency')}`;
+  const emailSubject = encodeURIComponent('Project Inquiry — RizeX Digital Agency');
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${emailSubject}`;
+  const emailUrl = `mailto:${contactEmail}?subject=${emailSubject}`;
 
   // Close on outside click
   useEffect(() => {
@@ -185,12 +188,18 @@ export function FloatingContactWidget() {
 
             {/* Official Email */}
             <a
-              href={emailUrl}
+              href={gmailUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => {
                 fpixel.event('Contact', {
                   method: 'Email',
                   location: 'Floating Widget',
                 });
+                if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                  navigator.clipboard.writeText(contactEmail);
+                  toast.success(`Opening Gmail! Copied ${contactEmail} to clipboard.`);
+                }
               }}
               className="group flex items-center justify-between p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#FFA500]/40 transition-all hover:scale-[1.01] active:scale-[0.99]"
             >

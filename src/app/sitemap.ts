@@ -8,7 +8,7 @@ const ACTIVE_SERVICE_SLUGS = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://rizex.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rizexdigital.com';
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
