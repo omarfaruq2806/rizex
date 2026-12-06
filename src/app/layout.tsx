@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     siteName: 'RizeX',
     images: [
       {
-        url: '/og-image.png',
+        url: '/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'RizeX — High Velocity Digital Services & Agency Platform',
@@ -79,9 +79,14 @@ export const metadata: Metadata = {
     title: 'RizeX — High Velocity Digital Agency & Milestone Platform',
     description:
       'Submit custom brief requirements, receive transparent quotes in hours, and collaborate with vetted specialists with escrow protection.',
-    images: ['/og-image.png'],
+    images: ['/opengraph-image'],
     creator: '@rizex_agency',
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+      }
+    : undefined,
   robots: {
     index: true,
     follow: true,

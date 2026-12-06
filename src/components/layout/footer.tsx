@@ -161,7 +161,7 @@ export function Footer() {
               Explore
             </h4>
             <ul className="space-y-2.5 text-xs text-[#F5F7FA]/70">
-              <li><a href="#projects" className="hover:text-[#FFA500] transition-colors">Portfolio</a></li>
+              <li><Link href="/portfolio" className="hover:text-[#FFA500] transition-colors">Portfolio</Link></li>
               <li><a href="#faq" className="hover:text-[#FFA500] transition-colors">FAQ</a></li>
               <li><a href="#reach-us" className="hover:text-[#FFA500] transition-colors">Get a Quote</a></li>
             </ul>

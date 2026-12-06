@@ -1,0 +1,115 @@
+[
+  {
+    "id": "real-estate-platform",
+    "title": "Real Estate Platform",
+    "category": "Web Development",
+    "badge": "Demo Project",
+    "isBest": true,
+    "bestOrder": 1,
+    "client": "RizeX Concept Lab",
+    "year": "2026",
+    "summary": "A property platform concept designed to simplify property discovery, buying, and renting with interactive map search.",
+    "highlights": [
+      "Interactive map-based property discovery with dynamic filtering",
+      "High-speed server-rendered property listings for SEO ranking",
+      "Agent inquiry scheduling and saved favorites workflow"
+    ],
+    "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Mapbox API"],
+    "image": "https://images.openai.com/static-rsc-4/J1DMmKpazqSAMe3Ptw55WUuSij2NUi2yi00MilCo-h-c2D9ZQ0Vbp9qFPqY4dRyQY5ByaznTnW1WUdPe_czJBzCFCY9u1OYPAA07jv6K9Ux0xXcLXzaiLELzZAblV_LwbsaTaxA06blKXWHhNxhXCd7s-BWRjsQsmUzNuqGBI10?purpose=inline",
+    "liveUrl": "",
+    "metrics": [
+      { "label": "Page Speed", "value": "99/100" },
+      { "label": "Listing Search", "value": "<120ms" }
+    ]
+  },
+  {
+    "id": "ecommerce-platform",
+    "title": "E-commerce Platform",
+    "category": "Web Development",
+    "badge": "Demo Project",
+    "isBest": true,
+    "bestOrder": 2,
+    "client": "RizeX Concept Lab",
+    "year": "2026",
+    "summary": "A modern online shopping experience with instant product discovery, persistent cart, and streamlined store management.",
+    "highlights": [
+      "Frictionless multi-step checkout with Stripe & local payment readiness",
+      "Admin inventory, variant pricing, and order fulfillment dashboard",
+      "Optimized product media delivery with AVIF/WebP caching"
+    ],
+    "technologies": ["React", "NestJS", "PostgreSQL", "Stripe"],
+    "image": "https://images.openai.com/static-rsc-4/CcPGBL8eGL1Rirr2qzvICHr-xkeUxwiqDwCixRQG0XzroEzS9vF4yCwoPYQw2Ez2FrI_U8C3dMM-sqwqp8-qoN51_5Pj-J57HFYUX0eoBsBvbMfVEYxkw7aJpcbFHV7KCBAgVECelY57tnfP5EnJg5Ymr2q8jZTXavwaXQKZ-QU?purpose=inline",
+    "liveUrl": "",
+    "metrics": [
+      { "label": "Checkout Flow", "value": "3 Steps" },
+      { "label": "Conversion Focus", "value": "+42%" }
+    ]
+  },
+  {
+    "id": "business-management-system",
+    "title": "Business Management System",
+    "category": "SaaS & Dashboard",
+    "badge": "Concept Project",
+    "isBest": true,
+    "bestOrder": 3,
+    "client": "RizeX Concept Lab",
+    "year": "2026",
+    "summary": "A unified enterprise dashboard concept for organizing business operations, team assignments, and milestone workflows.",
+    "highlights": [
+      "Role-based access control for admins, managers, and team specialists",
+      "Real-time KPI analytics, milestone progress, and deliverable reviews",
+      "Automated status alerts and structured audit logs"
+    ],
+    "technologies": ["Next.js", "TanStack Query", "Tailwind CSS", "Charts"],
+    "image": "https://images.openai.com/static-rsc-4/o0XfaBqtTW7iPJpPqdaqFQODyXPXJ1A4qrjFOCJcihjAv_oNKgkfgzzWRmrciKW-Y-7NdFMSJsSnRv9xHSWCLf_iPgqPFdiNhavXmsWFlC82ZPEbSD3cdRaKIoc0VCtYD6YoeuZ8W3BAboj4_KZ8Ismj-RvcJjqeVKeL5VAR-Xs?purpose=inline",
+    "liveUrl": "",
+    "metrics": [
+      { "label": "Workflow Efficiency", "value": "3x Faster" },
+      { "label": "Portal Roles", "value": "3 Tiers" }
+    ]
+  },
+  {
+    "id": "ai-customer-support-suite",
+    "title": "AI Support & Workflow Hub",
+    "category": "AI & Automation",
+    "badge": "Concept Project",
+    "isBest": false,
+    "client": "RizeX AI Studio",
+    "year": "2026",
+    "summary": "An intelligent automation pipeline connecting lead forms, CRM sheets, and AI-assisted ticket triage in real time.",
+    "highlights": [
+      "Instant lead qualification and automated webhook routing",
+      "Custom knowledge-base assistant with human handoff escalation",
+      "Zero-manual-entry reporting into centralized operations sheets"
+    ],
+    "technologies": ["Next.js", "OpenAI API", "Webhooks", "TypeScript"],
+    "image": "https://images.openai.com/static-rsc-4/BtIg4TUGFCi3lgKeeNjKZF2hl0thDdAAJ50vL8ecjNchZhrWwlEoPgftJs5jdLlt5NP3AFgF5JF7LyBYxhW3_qoz2XfvPYy4DtnQl4GFJVS1RI6ZwXMEI4gqMGuGuxCzLvTndFvvYbin6__y6GGwjJHWWgkkDoT4QvnIIix76Zk?purpose=inline",
+    "liveUrl": "",
+    "metrics": [
+      { "label": "Response Time", "value": "<5 sec" },
+      { "label": "Manual Work Saved", "value": "80%" }
+    ]
+  },
+  {
+    "id": "fintech-mobile-experience",
+    "title": "Fintech Mobile Experience",
+    "category": "UI/UX & Mobile",
+    "badge": "Concept Project",
+    "isBest": false,
+    "client": "RizeX Design Lab",
+    "year": "2026",
+    "summary": "A clean cross-platform mobile banking and expense-tracking interface crafted for high clarity and rapid daily actions.",
+    "highlights": [
+      "Interactive Figma design system with dark-mode accessibility",
+      "One-tap peer transfers, budget caps, and spending analytics",
+      "Micro-animations tuned for native iOS & Android smoothness"
+    ],
+    "technologies": ["React Native", "Figma", "TypeScript", "Motion"],
+    "image": "https://images.openai.com/static-rsc-4/nRCaO0hcOhnCywLTxrt_GWI9NJl9N_3hCJ8B7_GJcFbeHD6C4NXuqiQlM08yht2xmGvyuWtwNuikLAmxKUhEH1bxWhO9MNwQRXlm333Csvjfl3zceERYJaWuVFB8sZ3tYyTk9OrAeQVV2ev5X7aCxKJ_v4kripUDPy1McKRpILE?purpose=inline",
+    "liveUrl": "",
+    "metrics": [
+      { "label": "Design Components", "value": "120+" },
+      { "label": "Task Completion", "value": "98%" }
+    ]
+  }
+]

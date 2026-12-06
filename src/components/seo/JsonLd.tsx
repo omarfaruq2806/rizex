@@ -10,7 +10,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rizexdigital.co
 export function OrganizationJsonLd() {
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': `${siteUrl}/#organization`,
     name: 'RizeX',
     alternateName: 'RizeX Digital Agency',
@@ -25,14 +25,22 @@ export function OrganizationJsonLd() {
       'High-velocity digital agency platform delivering custom Next.js web applications, WordPress solutions, UI/UX systems, and AI automation workflows with transparent milestone pricing.',
     email: AGENCY_CONTACT.email,
     telephone: AGENCY_CONTACT.whatsappNumber,
-    sameAs: [
-      AGENCY_CONTACT.linkedinHref,
-      'https://github.com/rizex-agency',
-      'https://twitter.com/rizex_agency',
+    priceRange: '$$',
+    areaServed: [
+      {
+        '@type': 'Country',
+        name: 'Bangladesh',
+      },
+      {
+        '@type': 'Place',
+        name: 'Worldwide',
+      },
     ],
+    sameAs: [AGENCY_CONTACT.linkedinHref],
     contactPoint: [
       {
         '@type': 'ContactPoint',
+        email: AGENCY_CONTACT.email,
         telephone: AGENCY_CONTACT.whatsappNumber,
         contactType: 'customer support',
         availableLanguage: ['English', 'Bengali'],

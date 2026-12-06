@@ -1,0 +1,27 @@
+# RizeX Digital Agency
+
+> High-velocity digital agency & milestone-based project delivery platform.
+
+RizeX (https://www.rizexdigital.com) helps startups, founders, and growing businesses turn ideas into production-ready digital products through custom software engineering, UI/UX design, and AI automation—backed by transparent milestone quotes and escrow-protected delivery.
+
+## Core Services
+- **Web Development**: Custom Next.js web applications, SaaS platforms, e-commerce stores, and WordPress solutions.
+- **Mobile App Development**: Cross-platform Android and iOS applications.
+- **UI/UX Design**: Figma design systems, interactive prototypes, and high-conversion interfaces.
+- **AI & Automation**: Workflow automation, AI assistants, and CRM/webhook integrations.
+- **Digital Marketing**: Technical SEO, rank scaling, and conversion optimization.
+
+## Key Pages
+- Home: https://www.rizexdigital.com/
+- Services & Packages: https://www.rizexdigital.com/services
+- Portfolio & Case Studies: https://www.rizexdigital.com/portfolio
+
+## Service Areas
+- **Primary Hub**: Bangladesh
+- **Global Delivery**: Worldwide (Remote)
+- **Languages**: English, Bengali
+
+## Contact
+- Email: support@rizexdigital.com
+- WhatsApp: +880 1797-317530
+- LinkedIn: https://www.linkedin.com/company/rizex-solution/
