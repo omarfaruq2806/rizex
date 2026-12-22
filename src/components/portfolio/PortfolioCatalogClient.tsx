@@ -6,14 +6,11 @@ import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import {
   ArrowRight,
-  CheckCircle2,
-  ExternalLink,
-  Layers,
-  Search,
-  Sparkles,
-  Star,
+  CheckCircle,
+  ArrowSquareOut,
+  MagnifyingGlass,
   X,
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import {
   PORTFOLIO_PROJECTS,
@@ -105,19 +102,12 @@ export function PortfolioCatalogClient() {
 
   return (
     <div className="relative min-h-screen bg-[#080402] text-white overflow-hidden selection:bg-[#FFA500] selection:text-[#080402]">
-      {/* Ambient Background Layers */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[480px] bg-gradient-aurora pointer-events-none -z-10" />
-      <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-gradient-to-b from-[#FFA500]/25 via-[#FF7A00]/10 to-transparent blur-[130px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute inset-0 bg-box-grid pointer-events-none -z-10 opacity-70" />
-      <div className="absolute inset-0 bg-subtle-noise pointer-events-none -z-10 opacity-35" />
-
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24">
         {/* Hero Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-level-1 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-[#FFA500]">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>RIZEX PORTFOLIO ARCHIVE</span>
-          </div>
+          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#FFA500]">
+            RizeX Portfolio Archive
+          </p>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
             Crafted Digital <span className="text-[#FFA500]">Products &amp; Case Studies</span>.
@@ -128,15 +118,10 @@ export function PortfolioCatalogClient() {
           </p>
 
           {/* Summary Stats */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <div className="px-4 py-1.5 rounded-full glass-level-1 border border-white/10 text-xs font-mono text-white/80 flex items-center gap-2">
-              <Layers className="w-3.5 h-3.5 text-[#FFA500]" />
-              <span>{PORTFOLIO_PROJECTS.length} Projects</span>
-            </div>
-            <div className="px-4 py-1.5 rounded-full glass-level-1 border border-[#FFA500]/30 text-xs font-mono text-[#FFA500] flex items-center gap-1.5">
-              <Star className="w-3.5 h-3.5 fill-[#FFA500]" />
-              <span>{bestCount} Homepage Featured</span>
-            </div>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-white/75">
+            <span>{PORTFOLIO_PROJECTS.length} Projects</span>
+            <span className="text-white/25">·</span>
+            <span className="text-[#FFA500]">{bestCount} Homepage Featured</span>
           </div>
         </div>
 
@@ -156,12 +141,6 @@ export function PortfolioCatalogClient() {
                     : 'bg-white/[0.04] hover:bg-white/[0.09] text-[#F5F7FA]/80 border border-white/10'
                     }`}
                 >
-                  {cat === BEST_FILTER && (
-                    <Star
-                      className={`w-3 h-3 ${isActive ? 'fill-[#080402] text-[#080402]' : 'fill-[#FFA500] text-[#FFA500]'
-                        }`}
-                    />
-                  )}
                   <span>{cat}</span>
                 </button>
               );
@@ -170,7 +149,7 @@ export function PortfolioCatalogClient() {
 
           {/* Search Input */}
           <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <MagnifyingGlass size={16} weight="regular" className="text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -241,9 +220,8 @@ export function PortfolioCatalogClient() {
                         </span>
 
                         {project.isBest && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#FFA500] text-[#080402] text-[10px] font-mono font-bold inline-flex items-center gap-1 shadow-md">
-                            <Star className="w-2.5 h-2.5 fill-[#080402]" />
-                            <span>Best Pick</span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#FFA500] text-[#080402] text-[10px] font-mono font-bold uppercase tracking-wider">
+                            Featured
                           </span>
                         )}
                       </div>
@@ -305,7 +283,7 @@ export function PortfolioCatalogClient() {
                         className="inline-flex items-center gap-1 text-[11px] font-mono text-white/75 hover:text-[#FFA500] transition-colors"
                       >
                         <span>Live Preview</span>
-                        <ExternalLink className="w-3 h-3" />
+                        <ArrowSquareOut size={13} weight="regular" />
                       </a>
                     ) : (
                       <span className="text-[10px] font-mono text-white/45">
@@ -383,9 +361,8 @@ export function PortfolioCatalogClient() {
                   {activeProject.badge}
                 </span>
                 {activeProject.isBest && (
-                  <span className="px-3 py-1 rounded-full bg-[#FFA500] text-[#080402] text-[11px] font-mono font-bold inline-flex items-center gap-1">
-                    <Star className="w-3 h-3 fill-[#080402]" />
-                    <span>Best Pick</span>
+                  <span className="px-3 py-1 rounded-full bg-[#FFA500] text-[#080402] text-[11px] font-mono font-bold uppercase tracking-wider">
+                    Featured
                   </span>
                 )}
               </div>
@@ -474,7 +451,7 @@ export function PortfolioCatalogClient() {
                         key={item}
                         className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F7FA]/85"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#FFA500] shrink-0 mt-0.5" />
+                        <CheckCircle size={15} weight="regular" className="text-[#FFA500] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -510,7 +487,7 @@ export function PortfolioCatalogClient() {
                     >
                       <Button className="rounded-full bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] font-bold text-xs px-5 h-9 inline-flex items-center gap-1.5 cursor-pointer">
                         <span>Visit Live Site</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ArrowSquareOut size={14} weight="regular" />
                       </Button>
                     </a>
                   )}

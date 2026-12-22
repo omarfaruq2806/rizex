@@ -211,32 +211,32 @@ export function HeroSection() {
           </a>
         </div>
 
-        {/* Trust Metrics / Stats Bar - Responsive on all screens */}
+        {/* Highlights Bar - Responsive on all screens */}
         <div className="grid mt-8 sm:mt-12 py-4 px-4 sm:pt-7 sm:pb-6 sm:px-6 rounded-2xl bg-gradient-to-r from-white/[0.03] via-[#FFA500]/[0.08] to-white/[0.03] border border-[#FFA500]/20 grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 w-full max-w-[340px] sm:max-w-3xl mx-auto shadow-sm backdrop-blur-sm animate-hero-metrics">
           <div className="flex flex-col items-center">
             <span className="text-lg sm:text-2xl font-bold text-white font-mono">
-              150+
+              60 Days
             </span>
-            <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center">
-              Projects Delivered
+            <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center leading-snug">
+              Up to Free Bug-Fix Support
             </span>
           </div>
 
           <div className="flex flex-col items-center">
             <span className="text-lg sm:text-2xl font-bold text-[#FFA500] font-mono">
-              99%
+              50/50
             </span>
-            <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center">
-              Client Satisfaction
+            <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center leading-snug">
+              Easy Payment Terms
             </span>
           </div>
 
           <div className="flex flex-col items-center">
             <span className="text-lg sm:text-2xl font-bold text-white font-mono">
-              24/7
+              3 Days
             </span>
-            <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center">
-              Dedicated Support
+            <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center leading-snug">
+              Delivery Starts From
             </span>
           </div>
 
@@ -244,8 +244,8 @@ export function HeroSection() {
             <span className="text-lg sm:text-2xl font-bold text-[#FFA500] font-mono">
               100%
             </span>
-            <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center">
-              Escrow Protection
+            <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center leading-snug">
+              Website Ownership
             </span>
           </div>
         </div>

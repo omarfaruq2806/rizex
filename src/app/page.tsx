@@ -13,7 +13,20 @@ import {
   CtaSection,
 } from '@/components/home';
 
-export default function HomePage() {
+import { getLocalizedPackageData, getServerCurrency } from '@/lib/geo-currency';
+
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const currency = await getServerCurrency();
+  const { categories } = getLocalizedPackageData(currency);
+  const nextjsPrice =
+    categories.find((c) => c.id === 'nextjs-ecommerce')?.tiers[0]?.price ??
+    (currency === 'USD' ? 399 : 20000);
+  const wpPrice =
+    categories.find((c) => c.id === 'wordpress-ecommerce')?.tiers[0]?.price ??
+    (currency === 'USD' ? 199 : 10000);
+
   return (
     <div className="relative min-h-screen bg-[#080402] text-white overflow-hidden selection:bg-[#FFA500] selection:text-[#080402]">
       {/* Search Engine Rich Snippet FAQ Schema */}
@@ -46,7 +59,11 @@ export default function HomePage() {
 
       {/* SECTION 03: OUR SERVICES */}
       <RevealOnScroll direction="up">
-        <ServicesSection />
+        <ServicesSection
+          currency={currency}
+          nextjsStartingPrice={nextjsPrice}
+          wordpressStartingPrice={wpPrice}
+        />
       </RevealOnScroll>
 
       {/* Centered 60% Section Separator */}
