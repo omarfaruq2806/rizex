@@ -46,11 +46,11 @@ const DEFAULT_CATALOG: ServiceCategoryCard[] = [
     slug: 'web-development',
     description:
       'High-performance Next.js web applications and manageable WordPress solutions engineered for speed, SEO, and frictionless conversion.',
-    startingPriceText: 'Starting from ৳10,000',
-    badge: 'ACTIVE • 2 PLATFORMS',
+    startingPriceText: 'Starting from ৳6,000',
+    badge: 'ACTIVE • 4 CATEGORIES',
     hasActivePackages: true,
     iconName: 'Code2',
-    platformsCount: 2,
+    platformsCount: 4,
   },
   {
     id: 'cat-uiux',
@@ -102,7 +102,13 @@ function getCategoryIcon(iconName: string) {
   }
 }
 
-export function ServicesCatalogClient() {
+export function ServicesCatalogClient({
+  currency = 'USD',
+}: {
+  currency?: 'BDT' | 'USD';
+}) {
+  const startingPriceLabel =
+    currency === 'BDT' ? 'Starting from ৳6,000' : 'Starting from $129';
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState<'all' | 'active' | 'upcoming'>('all');
 
@@ -141,16 +147,20 @@ export function ServicesCatalogClient() {
             cat.description ||
             fallback?.description ||
             'Specialized digital deliverables engineered for performance, precision, and reliable business outcomes.',
-          startingPriceText: isActive ? 'Starting from ৳10,000' : 'VIP Consultation',
-          badge: isActive ? 'ACTIVE • 3 PLANS' : 'LAUNCHING SOON',
+          startingPriceText: isActive ? startingPriceLabel : 'VIP Consultation',
+          badge: isActive ? 'ACTIVE • 4 CATEGORIES' : 'LAUNCHING SOON',
           hasActivePackages: isActive,
           iconName: (fallback?.iconName || (cat.slug.includes('web') ? 'Code2' : 'Palette')) as any,
-          platformsCount: isActive ? 2 : undefined,
+          platformsCount: isActive ? 4 : undefined,
         };
       });
     }
-    return DEFAULT_CATALOG;
-  }, [categoriesData, isLoading]);
+    return DEFAULT_CATALOG.map((item) =>
+      item.hasActivePackages
+        ? { ...item, startingPriceText: startingPriceLabel }
+        : item
+    );
+  }, [categoriesData, isLoading, startingPriceLabel]);
 
   // Filtered list based on search and status tabs
   const filteredCatalog = useMemo(() => {

@@ -2,7 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { BreadcrumbJsonLd, ServiceJsonLd } from '@/components/seo/JsonLd';
 import { ServiceDetailClient } from '@/components/services/ServiceDetailClient';
-import { WEB_DEVELOPMENT_PACKAGES } from '@/data/services-packages';
+import { getLocalizedPackageData, getServerCurrency } from '@/lib/geo-currency';
+
+export const dynamic = 'force-dynamic';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rizexdigital.com';
 
@@ -14,25 +16,21 @@ interface ServiceMetaConfig {
   title: string;
   description: string;
   keywords: string[];
-  minPrice: number;
-  maxPrice: number;
 }
 
 const SERVICE_META_MAP: Record<string, ServiceMetaConfig> = {
   'web-development': {
-    title: 'Web Development (Next.js & WordPress) Packages',
+    title: 'Web Development Packages — Landing Page, Business & E-Commerce',
     description:
-      'High-performance Next.js 16 web applications and manageable WordPress solutions starting from ৳10,000 BDT. Milestone-managed with escrow security.',
+      'Transparent web development packages across Landing Page, Business/Portfolio, WordPress E-Commerce, and Next.js Custom E-Commerce with clear milestones.',
     keywords: [
-      'Web Development Bangladesh',
-      'Next.js 16 Agency',
-      'WordPress Development',
-      'Full Stack Web Apps',
-      'WooCommerce Development',
-      'Milestone Web Development',
+      'Web Development',
+      'Landing Page Package',
+      'WordPress E-Commerce',
+      'Next.js Custom E-Commerce',
+      'Business Website Package',
+      'RizeX Packages',
     ],
-    minPrice: 10000,
-    maxPrice: 50000,
   },
   'ui-ux-design': {
     title: 'UI/UX & Product Design Services',
@@ -45,8 +43,6 @@ const SERVICE_META_MAP: Record<string, ServiceMetaConfig> = {
       'Landing Page Design',
       'SaaS Product Design',
     ],
-    minPrice: 15000,
-    maxPrice: 60000,
   },
   'ai-automation': {
     title: 'AI Automation & Workflow Engineering',
@@ -59,8 +55,6 @@ const SERVICE_META_MAP: Record<string, ServiceMetaConfig> = {
       'Workflow Optimization',
       'LangChain Next.js Integration',
     ],
-    minPrice: 20000,
-    maxPrice: 80000,
   },
   'digital-marketing': {
     title: 'Digital Marketing & Growth Engineering',
@@ -73,8 +67,6 @@ const SERVICE_META_MAP: Record<string, ServiceMetaConfig> = {
       'Growth Marketing',
       'Conversion Rate Optimization',
     ],
-    minPrice: 12000,
-    maxPrice: 45000,
   },
 };
 
@@ -126,6 +118,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ServiceDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const config = SERVICE_META_MAP[slug];
+  const currency = await getServerCurrency();
+  const { categories, addOns, minPrice, maxPrice } = getLocalizedPackageData(currency);
 
   const serviceName =
     config?.title.replace(' Packages', '').replace(' Services', '') ||
@@ -138,28 +132,20 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     config?.description ||
     `Specialized ${serviceName} solutions engineered by RizeX Digital Agency.`;
 
-  // Collect specific packages if web-development
   const webOffers =
     slug === 'web-development'
-      ? [
-          ...WEB_DEVELOPMENT_PACKAGES.custom.tiers.map((t) => ({
-            name: `Next.js Custom - ${t.name} Plan`,
+      ? categories.flatMap((category) =>
+          category.tiers.map((t) => ({
+            name: `${category.label} - ${t.name} Plan`,
             description: t.tagline,
-            price: t.startingPrice,
-            currency: t.currency,
-          })),
-          ...WEB_DEVELOPMENT_PACKAGES.wordpress.tiers.map((t) => ({
-            name: `WordPress - ${t.name} Plan`,
-            description: t.tagline,
-            price: t.startingPrice,
-            currency: t.currency,
-          })),
-        ]
+            price: t.price,
+            currency,
+          }))
+        )
       : [];
 
   return (
     <>
-      {/* Search Engine Hierarchical Breadcrumb Schema */}
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: '/' },
@@ -168,19 +154,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         ]}
       />
 
-      {/* Rich Service Structured Data Schema */}
       <ServiceJsonLd
         name={serviceName}
         description={description}
         slug={slug}
-        minPrice={config?.minPrice || 10000}
-        maxPrice={config?.maxPrice || 50000}
-        currency="BDT"
+        minPrice={minPrice}
+        maxPrice={maxPrice}
+        currency={currency}
         offers={webOffers}
       />
 
-      {/* Interactive Service Detail & Inquiry Client View */}
-      <ServiceDetailClient slug={slug} />
+      <ServiceDetailClient
+        slug={slug}
+        currency={currency}
+        categories={categories}
+        addOns={addOns}
+      />
     </>
   );
 }
