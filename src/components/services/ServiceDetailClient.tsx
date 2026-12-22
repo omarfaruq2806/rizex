@@ -29,21 +29,22 @@ import {
   Plus,
   Minus,
   Layers,
-  Globe,
   FileText,
 } from 'lucide-react';
 import { EmptyCategoryState, QuoteDisclaimer } from '@/components/services';
 import {
-  PACKAGE_CATEGORIES,
-  PACKAGE_ADD_ONS,
   PACKAGE_LAUNCH_OFFER,
   COMMON_PACKAGE_TERMS,
   formatPackagePrice,
   type CurrencyType,
   type PackageCategoryId,
-  type PackageTier,
   type TierId,
 } from '@/data/services-packages';
+import type {
+  LocalizedAddOnItem,
+  LocalizedPackageCategory,
+  LocalizedPackageTier,
+} from '@/lib/geo-currency';
 
 interface ServiceDetail {
   id: string;
@@ -79,10 +80,6 @@ function getCategoryIcon(id: PackageCategoryId) {
   }
 }
 
-function getTierPrice(tier: PackageTier, currency: CurrencyType): number {
-  return currency === 'USD' ? tier.priceUSD : tier.priceBDT;
-}
-
 function renderComparisonCell(value: boolean | string) {
   if (typeof value === 'string') {
     return (
@@ -105,7 +102,17 @@ function renderComparisonCell(value: boolean | string) {
   );
 }
 
-function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
+function ServiceInquiryContent({
+  initialSlug,
+  currency,
+  categories,
+  addOns,
+}: {
+  initialSlug?: string;
+  currency: CurrencyType;
+  categories: LocalizedPackageCategory[];
+  addOns: LocalizedAddOnItem[];
+}) {
   const params = useParams();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -113,24 +120,19 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
   const { user, isAuthenticated } = useAuth();
   const formRef = useRef<HTMLDivElement>(null);
 
-  // Read URL parameters if provided
+  // Read optional category/tier query params (currency is strictly server-determined)
   const queryCategory = searchParams.get('category') as PackageCategoryId | null;
   const queryTier = searchParams.get('tier') as TierId | null;
-  const queryCurrency = searchParams.get('currency') as CurrencyType | null;
 
-  const validQueryCategory = PACKAGE_CATEGORIES.some((c) => c.id === queryCategory)
+  const validQueryCategory = categories.some((c) => c.id === queryCategory)
     ? (queryCategory as PackageCategoryId)
-    : 'landing-page';
+    : categories[0]?.id || 'landing-page';
 
   const validQueryTier: TierId =
     queryTier === 'starter' || queryTier === 'business' || queryTier === 'premium'
       ? queryTier
       : 'business';
 
-  // Currency, Category & Tier selection state
-  const [currency, setCurrency] = useState<CurrencyType>(
-    queryCurrency === 'USD' ? 'USD' : 'BDT'
-  );
   const [selectedCategoryId, setSelectedCategoryId] =
     useState<PackageCategoryId>(validQueryCategory);
   const [selectedTierId, setSelectedTierId] = useState<TierId>(validQueryTier);
@@ -138,10 +140,10 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
   // Active category & tier
   const activeCategory = useMemo(() => {
     return (
-      PACKAGE_CATEGORIES.find((c) => c.id === selectedCategoryId) ||
-      PACKAGE_CATEGORIES[0]
+      categories.find((c) => c.id === selectedCategoryId) ||
+      categories[0]
     );
-  }, [selectedCategoryId]);
+  }, [categories, selectedCategoryId]);
 
   const activeTier = useMemo(() => {
     return (
@@ -207,7 +209,7 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
       slug.includes('ai') ||
       slug.includes('market'));
 
-  const activeTierPrice = getTierPrice(activeTier, currency);
+  const activeTierPrice = activeTier.price;
   const defaultBudget = isWebDevService
     ? String(activeTierPrice)
     : String(service?.startingPrice || '');
@@ -222,26 +224,18 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
   const handleSelectCategory = (categoryId: PackageCategoryId) => {
     setSelectedCategoryId(categoryId);
     const nextCategory =
-      PACKAGE_CATEGORIES.find((c) => c.id === categoryId) || PACKAGE_CATEGORIES[0];
+      categories.find((c) => c.id === categoryId) || categories[0];
     const nextTier =
       nextCategory.tiers.find((t) => t.id === selectedTierId) ||
       nextCategory.tiers[1] ||
       nextCategory.tiers[0];
-    setCustomBudget(String(getTierPrice(nextTier, currency)));
+    setCustomBudget(String(nextTier.price));
     setCustomProjectName(`${nextCategory.label} — ${nextTier.name} Plan (${currency})`);
   };
 
-  const handleCurrencyChange = (nextCurrency: CurrencyType) => {
-    setCurrency(nextCurrency);
-    setCustomBudget(String(getTierPrice(activeTier, nextCurrency)));
-    setCustomProjectName(
-      `${activeCategory.label} — ${activeTier.name} Plan (${nextCurrency})`
-    );
-  };
-
-  const handleSelectTier = (tier: PackageTier) => {
+  const handleSelectTier = (tier: LocalizedPackageTier) => {
     setSelectedTierId(tier.id);
-    const tierPrice = getTierPrice(tier, currency);
+    const tierPrice = tier.price;
     setCustomBudget(String(tierPrice));
     setCustomProjectName(`${activeCategory.label} — ${tier.name} Plan (${currency})`);
 
@@ -420,13 +414,13 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
         </div>
 
         {/* =========================================================================
-            CATEGORY TABS + CURRENCY TOGGLE
+            CATEGORY TABS
             ========================================================================= */}
         <div className="space-y-4">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="flex items-center justify-center">
             {/* 4 Category Tabs */}
             <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl glass-level-2 border border-white/12 bg-black/40 backdrop-blur-xl w-full lg:w-auto">
-              {PACKAGE_CATEGORIES.map((category) => {
+              {categories.map((category) => {
                 const Icon = getCategoryIcon(category.id);
                 const isActive = category.id === selectedCategoryId;
                 return (
@@ -446,33 +440,6 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
                   </button>
                 );
               })}
-            </div>
-
-            {/* Currency Switcher (BDT / USD) */}
-            <div className="inline-flex items-center p-1 rounded-full glass-level-2 border border-white/15 bg-black/40 shrink-0">
-              <button
-                type="button"
-                onClick={() => handleCurrencyChange('BDT')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-                  currency === 'BDT'
-                    ? 'bg-[#FFA500] text-[#080402] shadow-md'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                <span>৳ BDT</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleCurrencyChange('USD')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-                  currency === 'USD'
-                    ? 'bg-[#FFA500] text-[#080402] shadow-md'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                <Globe className="w-3 h-3" />
-                <span>$ USD</span>
-              </button>
             </div>
           </div>
 
@@ -499,10 +466,7 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
           {activeCategory.tiers.map((tier) => {
             const isSelected = selectedTierId === tier.id;
             const isPopular = tier.isPopular;
-            const displayPrice = formatPackagePrice(
-              getTierPrice(tier, currency),
-              currency
-            );
+            const displayPrice = formatPackagePrice(tier.price, currency);
 
             return (
               <div
@@ -681,7 +645,7 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
                           {tier.name}
                         </span>
                         <span className="text-xs font-mono text-[#F5F7FA]/80">
-                          {formatPackagePrice(getTierPrice(tier, currency), currency)}
+                          {formatPackagePrice(tier.price, currency)}
                         </span>
                       </div>
                     </th>
@@ -793,15 +757,12 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {PACKAGE_ADD_ONS.map((addon) => {
+            {addOns.map((addon) => {
+              const isUnavailable = addon.price === null;
               const priceLabel =
-                currency === 'BDT'
-                  ? formatPackagePrice(addon.priceBDT, 'BDT')
-                  : addon.priceUSD !== null
-                    ? formatPackagePrice(addon.priceUSD, 'USD')
-                    : 'BD Only';
-
-              const isUnavailable = currency === 'USD' && addon.priceUSD === null;
+                addon.price !== null
+                  ? formatPackagePrice(addon.price, currency)
+                  : 'Not Available';
 
               return (
                 <div
@@ -1225,7 +1186,17 @@ function ServiceInquiryContent({ initialSlug }: { initialSlug?: string }) {
   );
 }
 
-export function ServiceDetailClient({ slug }: { slug: string }) {
+export function ServiceDetailClient({
+  slug,
+  currency,
+  categories,
+  addOns,
+}: {
+  slug: string;
+  currency: CurrencyType;
+  categories: LocalizedPackageCategory[];
+  addOns: LocalizedAddOnItem[];
+}) {
   return (
     <Suspense
       fallback={
@@ -1238,7 +1209,12 @@ export function ServiceDetailClient({ slug }: { slug: string }) {
         </div>
       }
     >
-      <ServiceInquiryContent initialSlug={slug} />
+      <ServiceInquiryContent
+        initialSlug={slug}
+        currency={currency}
+        categories={categories}
+        addOns={addOns}
+      />
     </Suspense>
   );
 }
