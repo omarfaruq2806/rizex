@@ -82,11 +82,11 @@ export const metadata: Metadata = {
     images: ['/opengraph-image'],
     creator: '@rizex_agency',
   },
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? {
-        google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-      }
-    : undefined,
+  verification: {
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      'NIKtzhQdOMR1CmFmKGq4H7NAucIBmcNGMS-0zn8GsN8',
+  },
   robots: {
     index: true,
     follow: true,

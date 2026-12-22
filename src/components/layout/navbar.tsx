@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowRight, Phone } from 'lucide-react';
 import Image from 'next/image';
 import { NAVBAR_LINKS } from '@/data/homepage';
 
@@ -138,7 +138,7 @@ export function Navbar() {
             onClick={(e) => handleNavClick(e, '/#reach-us')}
             className="group relative hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] font-bold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(255,165,0,0.35)] hover:shadow-[0_0_30px_rgba(255,165,0,0.55)] transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer btn-shimmer-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA500]"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#080402]" />
+            <Phone className="w-3.5 h-3.5 text-[#080402]" />
             <span>Get a Quote</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 text-[#080402]" />
           </Link>
@@ -198,7 +198,7 @@ export function Navbar() {
               onClick={(e) => handleNavClick(e, '/#reach-us')}
               className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] py-2.5 text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#080402]" />
+              <Phone className="w-3.5 h-3.5 text-[#080402]" />
               <span>Get a Quote</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#080402]" />
             </Link>

@@ -209,7 +209,9 @@ export function Footer() {
               <li className="pt-2 text-[#F5F7FA]/50 font-mono text-[11px]">
                 <a href="#privacy" className="hover:text-[#FFA500] transition-colors">Privacy Policy</a>
                 <span className="mx-1">•</span>
-                <a href="#terms" className="hover:text-[#FFA500] transition-colors">Terms</a>
+                <Link href="/terms-and-conditions" className="hover:text-[#FFA500] transition-colors">
+                  Terms &amp; Conditions
+                </Link>
               </li>
             </ul>
           </div>
