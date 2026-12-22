@@ -218,13 +218,13 @@ export function HeroSection() {
               60 Days
             </span>
             <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center leading-snug">
-              Up to Free Bug-Fix Support
+              Up to Support
             </span>
           </div>
 
           <div className="flex flex-col items-center">
             <span className="text-lg sm:text-2xl font-bold text-[#FFA500] font-mono">
-              50/50
+              30/70
             </span>
             <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center leading-snug">
               Easy Payment Terms
@@ -236,7 +236,7 @@ export function HeroSection() {
               3 Days
             </span>
             <span className="text-[10px] sm:text-[11px] text-[#F5F7FA]/65 uppercase tracking-wider mt-0.5 text-center leading-snug">
-              Delivery Starts From
+              Delivery Starts
             </span>
           </div>
 
