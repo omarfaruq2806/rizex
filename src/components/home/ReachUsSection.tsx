@@ -225,9 +225,8 @@ export function ReachUsSection() {
                       value={formData.fullName}
                       onChange={handleInputChange}
                       placeholder="e.g. John Doe"
-                      className={`w-full h-10 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors ${
-                        formErrors.fullName ? 'border-rose-500' : 'border-white/12'
-                      }`}
+                      className={`w-full h-10 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors ${formErrors.fullName ? 'border-rose-500' : 'border-white/12'
+                        }`}
                     />
                     {formErrors.fullName && (
                       <p className="text-[10px] text-rose-400 mt-0.5 flex items-center gap-1">
@@ -248,9 +247,8 @@ export function ReachUsSection() {
                       value={formData.whatsapp}
                       onChange={handleInputChange}
                       placeholder="e.g. +880 1842-670257"
-                      className={`w-full h-10 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors ${
-                        formErrors.whatsapp ? 'border-rose-500' : 'border-white/12'
-                      }`}
+                      className={`w-full h-10 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors ${formErrors.whatsapp ? 'border-rose-500' : 'border-white/12'
+                        }`}
                     />
                     {formErrors.whatsapp && (
                       <p className="text-[10px] text-rose-400 mt-0.5 flex items-center gap-1">
@@ -273,9 +271,8 @@ export function ReachUsSection() {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="john@company.com"
-                      className={`w-full h-10 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors ${
-                        formErrors.email ? 'border-rose-500' : 'border-white/12'
-                      }`}
+                      className={`w-full h-10 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors ${formErrors.email ? 'border-rose-500' : 'border-white/12'
+                        }`}
                     />
                     {formErrors.email && (
                       <p className="text-[10px] text-rose-400 mt-0.5 flex items-center gap-1">

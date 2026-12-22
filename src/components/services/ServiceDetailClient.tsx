@@ -365,8 +365,7 @@ function ServiceInquiryContent({
 
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '8801797317530';
   const whatsappMessage = encodeURIComponent(
-    `Hello RizeX Team, I am inquiring about ${activeCategory.label}.\n\nName: ${
-      submittedData?.name || guestName
+    `Hello RizeX Team, I am inquiring about ${activeCategory.label}.\n\nName: ${submittedData?.name || guestName
     }\nSelected Plan: ${activeTier.name}\nPrice: ${formatPackagePrice(
       activeTierPrice,
       currency
@@ -428,11 +427,10 @@ function ServiceInquiryContent({
                     key={category.id}
                     type="button"
                     onClick={() => handleSelectCategory(category.id)}
-                    className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? 'bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] font-bold shadow-[0_0_18px_rgba(255,165,0,0.35)]'
-                        : 'text-white/75 hover:text-white hover:bg-white/[0.06]'
-                    }`}
+                    className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap ${isActive
+                      ? 'bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] font-bold shadow-[0_0_18px_rgba(255,165,0,0.35)]'
+                      : 'text-white/75 hover:text-white hover:bg-white/[0.06]'
+                      }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span className="hidden sm:inline">{category.label}</span>
@@ -472,13 +470,12 @@ function ServiceInquiryContent({
               <div
                 key={`${activeCategory.id}-${tier.id}`}
                 onMouseMove={handleCardMouseMove}
-                className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between transition-all duration-300 glass-spotlight group ${
-                  isSelected
-                    ? 'glass-level-3 border-2 border-[#FFA500] shadow-[0_0_35px_rgba(255,165,0,0.28)] bg-gradient-to-b from-[#FFA500]/14 via-white/[0.04] to-transparent'
-                    : isPopular
-                      ? 'glass-level-2 border-2 border-[#FFA500]/50 shadow-[0_0_25px_rgba(255,165,0,0.14)] bg-white/[0.03]'
-                      : 'glass-level-2 border border-white/12 hover:border-white/25 bg-white/[0.02]'
-                }`}
+                className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between transition-all duration-300 glass-spotlight group ${isSelected
+                  ? 'glass-level-3 border-2 border-[#FFA500] shadow-[0_0_35px_rgba(255,165,0,0.28)] bg-gradient-to-b from-[#FFA500]/14 via-white/[0.04] to-transparent'
+                  : isPopular
+                    ? 'glass-level-2 border-2 border-[#FFA500]/50 shadow-[0_0_25px_rgba(255,165,0,0.14)] bg-white/[0.03]'
+                    : 'glass-level-2 border border-white/12 hover:border-white/25 bg-white/[0.02]'
+                  }`}
               >
                 {/* Popular or Selected Badge */}
                 {isSelected ? (
@@ -584,13 +581,12 @@ function ServiceInquiryContent({
                   <Button
                     type="button"
                     onClick={() => handleSelectTier(tier)}
-                    className={`w-full h-10 sm:h-11 rounded-full font-bold text-[11px] sm:text-xs uppercase tracking-wider cursor-pointer transition-all duration-300 flex items-center justify-center gap-2 ${
-                      isSelected
-                        ? 'bg-[#FFA500] text-[#080402] shadow-[0_0_20px_rgba(255,165,0,0.45)] border-none'
-                        : isPopular
-                          ? 'bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] shadow-md hover:scale-[1.02] border-none'
-                          : 'glass-level-1 border border-white/20 hover:border-[#FFA500]/50 text-white hover:text-[#FFA500]'
-                    }`}
+                    className={`w-full h-10 sm:h-11 rounded-full font-bold text-[11px] sm:text-xs uppercase tracking-wider cursor-pointer transition-all duration-300 flex items-center justify-center gap-2 ${isSelected
+                      ? 'bg-[#FFA500] text-[#080402] shadow-[0_0_20px_rgba(255,165,0,0.45)] border-none'
+                      : isPopular
+                        ? 'bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] shadow-md hover:scale-[1.02] border-none'
+                        : 'glass-level-1 border border-white/20 hover:border-[#FFA500]/50 text-white hover:text-[#FFA500]'
+                      }`}
                   >
                     <span>
                       {isSelected ? 'Selected • Fill Below' : `Select ${tier.name}`}
@@ -632,15 +628,13 @@ function ServiceInquiryContent({
                   {activeCategory.tiers.map((tier) => (
                     <th
                       key={tier.id}
-                      className={`py-4 px-4 text-center w-[20%] ${
-                        tier.isPopular ? 'bg-[#FFA500]/[0.07]' : ''
-                      }`}
+                      className={`py-4 px-4 text-center w-[20%] ${tier.isPopular ? 'bg-[#FFA500]/[0.07]' : ''
+                        }`}
                     >
                       <div className="space-y-1">
                         <span
-                          className={`text-sm font-extrabold block ${
-                            tier.isPopular ? 'text-[#FFA500]' : 'text-white'
-                          }`}
+                          className={`text-sm font-extrabold block ${tier.isPopular ? 'text-[#FFA500]' : 'text-white'
+                            }`}
                         >
                           {tier.name}
                         </span>
@@ -660,9 +654,8 @@ function ServiceInquiryContent({
                   {activeCategory.tiers.map((tier) => (
                     <td
                       key={tier.id}
-                      className={`py-3.5 px-4 text-center font-mono text-xs text-white ${
-                        tier.isPopular ? 'bg-[#FFA500]/[0.04]' : ''
-                      }`}
+                      className={`py-3.5 px-4 text-center font-mono text-xs text-white ${tier.isPopular ? 'bg-[#FFA500]/[0.04]' : ''
+                        }`}
                     >
                       {tier.deliveryDays} Days
                     </td>
@@ -675,9 +668,8 @@ function ServiceInquiryContent({
                   {activeCategory.tiers.map((tier) => (
                     <td
                       key={tier.id}
-                      className={`py-3.5 px-4 text-center font-mono text-xs text-white ${
-                        tier.isPopular ? 'bg-[#FFA500]/[0.04]' : ''
-                      }`}
+                      className={`py-3.5 px-4 text-center font-mono text-xs text-white ${tier.isPopular ? 'bg-[#FFA500]/[0.04]' : ''
+                        }`}
                     >
                       {tier.revisions} {tier.revisions === 1 ? 'Round' : 'Rounds'}
                     </td>
@@ -690,9 +682,8 @@ function ServiceInquiryContent({
                   {activeCategory.tiers.map((tier) => (
                     <td
                       key={tier.id}
-                      className={`py-3.5 px-4 text-center font-mono text-xs text-white ${
-                        tier.isPopular ? 'bg-[#FFA500]/[0.04]' : ''
-                      }`}
+                      className={`py-3.5 px-4 text-center font-mono text-xs text-white ${tier.isPopular ? 'bg-[#FFA500]/[0.04]' : ''
+                        }`}
                     >
                       {tier.freeSupportDays} Days
                     </td>
@@ -724,9 +715,8 @@ function ServiceInquiryContent({
                   {activeCategory.tiers.map((tier) => (
                     <td
                       key={tier.id}
-                      className={`py-3.5 px-4 text-center ${
-                        tier.isPopular ? 'bg-[#FFA500]/[0.04]' : ''
-                      }`}
+                      className={`py-3.5 px-4 text-center ${tier.isPopular ? 'bg-[#FFA500]/[0.04]' : ''
+                        }`}
                     >
                       {renderComparisonCell(true)}
                     </td>
@@ -783,9 +773,8 @@ function ServiceInquiryContent({
 
                   <div className="pt-2 border-t border-white/[0.06] flex items-baseline justify-between">
                     <span
-                      className={`text-lg font-extrabold font-mono ${
-                        isUnavailable ? 'text-[#F5F7FA]/45 text-sm' : 'text-[#FFA500]'
-                      }`}
+                      className={`text-lg font-extrabold font-mono ${isUnavailable ? 'text-[#F5F7FA]/45 text-sm' : 'text-[#FFA500]'
+                        }`}
                     >
                       {priceLabel}
                     </span>
@@ -943,9 +932,8 @@ function ServiceInquiryContent({
                       });
                     }
                   }}
-                  className={`w-full h-10 sm:h-11 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
-                    formErrors.name ? 'border-rose-500' : 'border-white/12'
-                  }`}
+                  className={`w-full h-10 sm:h-11 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${formErrors.name ? 'border-rose-500' : 'border-white/12'
+                    }`}
                 />
                 {formErrors.name && (
                   <p className="text-[10px] text-rose-400 mt-1 flex items-center gap-1">
@@ -974,9 +962,8 @@ function ServiceInquiryContent({
                       });
                     }
                   }}
-                  className={`w-full h-10 sm:h-11 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
-                    formErrors.email ? 'border-rose-500' : 'border-white/12'
-                  }`}
+                  className={`w-full h-10 sm:h-11 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${formErrors.email ? 'border-rose-500' : 'border-white/12'
+                    }`}
                 />
                 {formErrors.email && (
                   <p className="text-[10px] text-rose-400 mt-1 flex items-center gap-1">
@@ -1006,9 +993,8 @@ function ServiceInquiryContent({
                       });
                     }
                   }}
-                  className={`w-full h-10 sm:h-11 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors ${
-                    formErrors.phone ? 'border-rose-500' : 'border-white/12'
-                  }`}
+                  className={`w-full h-10 sm:h-11 px-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors ${formErrors.phone ? 'border-rose-500' : 'border-white/12'
+                    }`}
                 />
                 {formErrors.phone ? (
                   <p className="text-[10px] text-rose-400 mt-1 flex items-center gap-1">
@@ -1074,9 +1060,8 @@ function ServiceInquiryContent({
                     });
                   }
                 }}
-                className={`w-full p-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors resize-none ${
-                  formErrors.description ? 'border-rose-500' : 'border-white/12'
-                }`}
+                className={`w-full p-3.5 rounded-xl bg-white/[0.04] border text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#FFA500] transition-colors resize-none ${formErrors.description ? 'border-rose-500' : 'border-white/12'
+                  }`}
               />
               {formErrors.description && (
                 <p className="text-[10px] text-rose-400 mt-1 flex items-center gap-1">

@@ -249,11 +249,10 @@ export function FloatingContactWidget() {
           }}
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Close contact menu' : 'Open contact menu'}
-          className={`relative group flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 rounded-full text-white shadow-xl transition-all duration-300 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#FFA500]/20 ${
-            isOpen
-              ? 'bg-[#140803] text-white shadow-xl rotate-90 scale-95 border border-[#FFA500]/40'
-              : 'bg-gradient-to-tr from-[#FFA500] to-[#FFB733] text-[#080402] shadow-[0_0_20px_rgba(255,165,0,0.45)] hover:shadow-[0_0_36px_rgba(255,165,0,0.7)] hover:scale-105 active:scale-95'
-          }`}
+          className={`relative group flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 rounded-full text-white shadow-xl transition-all duration-300 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#FFA500]/20 ${isOpen
+            ? 'bg-[#140803] text-white shadow-xl rotate-90 scale-95 border border-[#FFA500]/40'
+            : 'bg-gradient-to-tr from-[#FFA500] to-[#FFB733] text-[#080402] shadow-[0_0_20px_rgba(255,165,0,0.45)] hover:shadow-[0_0_36px_rgba(255,165,0,0.7)] hover:scale-105 active:scale-95'
+            }`}
         >
           {/* Animated pulse ring around button when closed */}
           {!isOpen && (

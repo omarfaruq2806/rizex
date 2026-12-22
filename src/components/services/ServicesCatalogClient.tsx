@@ -243,11 +243,10 @@ export function ServicesCatalogClient({
             <button
               type="button"
               onClick={() => setActiveFilter('all')}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                activeFilter === 'all'
-                  ? 'bg-[#FFA500] text-[#080402] font-bold shadow-md'
-                  : 'glass-level-1 border border-white/10 text-white/70 hover:text-white'
-              }`}
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${activeFilter === 'all'
+                ? 'bg-[#FFA500] text-[#080402] font-bold shadow-md'
+                : 'glass-level-1 border border-white/10 text-white/70 hover:text-white'
+                }`}
             >
               All Services ({catalogList.length})
             </button>
@@ -255,11 +254,10 @@ export function ServicesCatalogClient({
             <button
               type="button"
               onClick={() => setActiveFilter('active')}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                activeFilter === 'active'
-                  ? 'bg-[#FFA500] text-[#080402] font-bold shadow-md'
-                  : 'glass-level-1 border border-white/10 text-white/70 hover:text-white'
-              }`}
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${activeFilter === 'active'
+                ? 'bg-[#FFA500] text-[#080402] font-bold shadow-md'
+                : 'glass-level-1 border border-white/10 text-white/70 hover:text-white'
+                }`}
             >
               Active
             </button>
@@ -267,11 +265,10 @@ export function ServicesCatalogClient({
             <button
               type="button"
               onClick={() => setActiveFilter('upcoming')}
-              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                activeFilter === 'upcoming'
-                  ? 'bg-[#FFA500] text-[#080402] font-bold shadow-md'
-                  : 'glass-level-1 border border-white/10 text-white/70 hover:text-white'
-              }`}
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${activeFilter === 'upcoming'
+                ? 'bg-[#FFA500] text-[#080402] font-bold shadow-md'
+                : 'glass-level-1 border border-white/10 text-white/70 hover:text-white'
+                }`}
             >
               Upcoming
             </button>
@@ -346,11 +343,10 @@ export function ServicesCatalogClient({
                   >
                     <div
                       onMouseMove={handleCardMouseMove}
-                      className={`relative rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-full transition-all duration-300 glass-spotlight glass-card-interactive overflow-hidden ${
-                        service.hasActivePackages
-                          ? 'glass-level-2 border border-white/15 hover:border-[#FFA500]/60 shadow-lg group-hover:shadow-[0_0_25px_rgba(255,165,0,0.2)]'
-                          : 'glass-level-2 border border-white/10 hover:border-white/20 bg-white/[0.02]'
-                      }`}
+                      className={`relative rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-full transition-all duration-300 glass-spotlight glass-card-interactive overflow-hidden ${service.hasActivePackages
+                        ? 'glass-level-2 border border-white/15 hover:border-[#FFA500]/60 shadow-lg group-hover:shadow-[0_0_25px_rgba(255,165,0,0.2)]'
+                        : 'glass-level-2 border border-white/10 hover:border-white/20 bg-white/[0.02]'
+                        }`}
                     >
                       {/* Subtle Orange Glow in Top Corner */}
                       <div className="absolute -top-12 -right-12 w-36 h-36 bg-[#FFA500]/10 blur-[60px] rounded-full pointer-events-none group-hover:bg-[#FFA500]/25 transition-all duration-500" />
@@ -365,11 +361,10 @@ export function ServicesCatalogClient({
 
                           {/* Status Badge */}
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase border ${
-                              service.hasActivePackages
-                                ? 'bg-[#FFA500]/20 text-[#FFA500] border-[#FFA500]/40'
-                                : 'bg-white/[0.04] text-[#F5F7FA]/70 border-white/15'
-                            }`}
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase border ${service.hasActivePackages
+                              ? 'bg-[#FFA500]/20 text-[#FFA500] border-[#FFA500]/40'
+                              : 'bg-white/[0.04] text-[#F5F7FA]/70 border-white/15'
+                              }`}
                           >
                             {service.badge}
                           </span>

@@ -24,8 +24,8 @@ export function PlatformToggle({
           type="button"
           onClick={() => onSelectPlatform('custom')}
           className={`flex items-center justify-center gap-1 sm:gap-2 px-2 py-1 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl text-[9px] sm:text-xs md:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${selectedPlatform === 'custom'
-              ? 'bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] font-bold shadow-[0_0_20px_rgba(255,165,0,0.4)]'
-              : 'text-white/70 hover:text-white hover:bg-white/[0.05]'
+            ? 'bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] font-bold shadow-[0_0_20px_rgba(255,165,0,0.4)]'
+            : 'text-white/70 hover:text-white hover:bg-white/[0.05]'
             }`}
         >
           <Code2 className="w-3.5 h-3.5 shrink-0" />
@@ -33,8 +33,8 @@ export function PlatformToggle({
 
           <span
             className={`hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full font-mono ${selectedPlatform === 'custom'
-                ? 'bg-[#080402]/20 text-[#080402] font-bold'
-                : 'bg-white/10 text-white/50'
+              ? 'bg-[#080402]/20 text-[#080402] font-bold'
+              : 'bg-white/10 text-white/50'
               }`}
           >
             Next.js
@@ -46,8 +46,8 @@ export function PlatformToggle({
           type="button"
           onClick={() => onSelectPlatform('wordpress')}
           className={`flex items-center justify-center gap-1 sm:gap-2 px-2 py-1 sm:px-5 sm:py-2.5 rounded-lg sm:rounded-xl text-[9px] sm:text-xs md:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${selectedPlatform === 'wordpress'
-              ? 'bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] font-bold shadow-[0_0_20px_rgba(255,165,0,0.4)]'
-              : 'text-white/70 hover:text-white hover:bg-white/[0.05]'
+            ? 'bg-gradient-to-r from-[#FFA500] to-[#FFB733] text-[#080402] font-bold shadow-[0_0_20px_rgba(255,165,0,0.4)]'
+            : 'text-white/70 hover:text-white hover:bg-white/[0.05]'
             }`}
         >
           <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -55,8 +55,8 @@ export function PlatformToggle({
 
           <span
             className={`hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full font-mono ${selectedPlatform === 'wordpress'
-                ? 'bg-[#080402]/20 text-[#080402] font-bold'
-                : 'bg-white/10 text-white/50'
+              ? 'bg-[#080402]/20 text-[#080402] font-bold'
+              : 'bg-white/10 text-white/50'
               }`}
           >
             WooCommerce

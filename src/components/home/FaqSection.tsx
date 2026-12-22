@@ -37,11 +37,10 @@ export function FaqSection() {
           return (
             <div
               key={idx}
-              className={`rounded-2xl border overflow-hidden transition-all duration-300 ${
-                isOpen
-                  ? 'bg-gradient-to-r from-[#FFA500]/[0.08] via-white/[0.04] to-transparent border-[#FFA500]/30 shadow-md'
-                  : 'glass-level-2 border-white/12'
-              }`}
+              className={`rounded-2xl border overflow-hidden transition-all duration-300 ${isOpen
+                ? 'bg-gradient-to-r from-[#FFA500]/[0.08] via-white/[0.04] to-transparent border-[#FFA500]/30 shadow-md'
+                : 'glass-level-2 border-white/12'
+                }`}
             >
               <button
                 type="button"
@@ -53,9 +52,8 @@ export function FaqSection() {
                   {faq.question}
                 </span>
                 <div
-                  className={`w-6 h-6 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0 text-[#FFA500] transition-transform duration-300 ${
-                    isOpen ? 'rotate-180 bg-[#FFA500]/15 border-[#FFA500]/40' : ''
-                  }`}
+                  className={`w-6 h-6 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0 text-[#FFA500] transition-transform duration-300 ${isOpen ? 'rotate-180 bg-[#FFA500]/15 border-[#FFA500]/40' : ''
+                    }`}
                 >
                   {isOpen ? <Minus className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
                 </div>
